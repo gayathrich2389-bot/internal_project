@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AP Sachivalayam Services</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+    text-align:center;
+}
+header{
+    background:#ffffff;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #ddd;
+}
+.header-right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+.hero,.services,.details{
+    padding:40px;
+}
+.services,.details{
+    display:none;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+#langToggle{
+    padding:6px 12px;
+    font-size:12px;
+}
+.primary{
+    background:#f57c00;
+    color:#fff;
+}
+.outline{
+    background:#fff;
+    border:2px solid #f57c00;
+    color:#f57c00;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    cursor:pointer;
+}
+.card:hover{
+    transform:scale(1.05);
+}
+
+.details{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:left;
+}
+
+ul{
+    line-height:1.8;
+}
+
+.progress-bar{
+    display:none;
+    margin:20px 0;
+    width:100%;
+    background:#e0e0e0;
+    border-radius:10px;
+    height:30px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    background:linear-gradient(90deg, #4caf50, #8bc34a);
+    height:100%;
+    width:0%;
+    transition:width 0.3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.booking-section{
+    display:none;
+    margin:30px 0;
+    padding:20px;
+    background:#f0f8ff;
+    border-radius:10px;
+    border:2px solid #2196f3;
+}
+
+.quick-book-btn{
+    background:linear-gradient(135deg, #ff6b6b, #f57c00);
+    color:#fff;
+    padding:10px 16px;
+    border:none;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    margin-left:10px;
+}
+
+.quick-book-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 4px 12px rgba(255,107,107,0.4);
+}
+
+.booking-cta{
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color:#fff;
+    padding:20px;
+    border-radius:10px;
+    margin:20px 0;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(102,126,234,0.3);
+}
+
+.booking-cta h3{
+    margin:0 0 10px 0;
+    font-size:18px;
+}
+
+.booking-cta p{
+    margin:0 0 15px 0;
+    font-size:14px;
+    opacity:0.9;
+}
+
+.booking-cta button{
+    background:#fff;
+    color:#667eea;
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.booking-cta button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+.form-group{
+    margin:15px 0;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.voice-input-group{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.voice-input-group input{
+    flex:1;
+}
+
+.voice-btn{
+    background:#4caf50;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:8px 10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.voice-btn.listening{
+    background:#d32f2f;
+    box-shadow:0 0 0 6px rgba(211,47,47,0.15);
+    transform:scale(1.05);
+}
+
+.voice-status{
+    margin-top:6px;
+    font-size:13px;
+    color:#555;
+}
+
+.form-group input,.form-group input[type="date"]{
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+.time-slots{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(100px, 1fr));
+    gap:10px;
+    margin:20px 0;
+}
+
+.time-slot{
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:6px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    text-align:center;
+}
+
+.time-slot.available{
+    background:#e8f5e9;
+    border-color:#4caf50;
+}
+
+.time-slot.available:hover{
+    background:#c8e6c9;
+    transform:scale(1.05);
+}
+
+.time-slot.unavailable{
+    background:#ffebee;
+    border-color:#f44336;
+    cursor:not-allowed;
+    opacity:0.6;
+}
+
+.time-slot.selected{
+    background:#4caf50;
+    color:#fff;
+    border-color:#2e7d32;
+}
+
+.token-section{
+    display:none;
+    margin:20px 0;
+    padding:20px;
+    background:#fff3e0;
+    border-radius:10px;
+    border:2px solid #ff9800;
+    text-align:center;
+}
+
+.token-number{
+    font-size:48px;
+    font-weight:bold;
+    color:#ff9800;
+    margin:15px 0;
+    font-family:'Courier New', monospace;
+}
+
+.token-details{
+    text-align:left;
+    margin-top:15px;
+    font-size:14px;
+    background:#fff;
+    padding:15px;
+    border-radius:5px;
+}
+
+.appointments-view{
+    display:none;
+}
+
+.appointment-card{
+    background:#f0f8ff;
+    border:2px solid #2196f3;
+    border-radius:10px;
+    padding:20px;
+    margin:15px 0;
+    text-align:left;
+}
+
+.appointment-card h4{
+    color:#2196f3;
+    margin-top:0;
+    border-bottom:2px solid #2196f3;
+    padding-bottom:10px;
+}
+
+.appointment-card p{
+    margin:10px 0;
+    display:flex;
+    justify-content:space-between;
+}
+
+.no-appointments{
+    padding:40px 20px;
+    text-align:center;
+    color:#999;
+    font-size:16px;
+}
+
+.queue-status-view{
+    display:none;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.queue-header{
+    display:flex;
+    align-items:center;
+    margin-bottom:30px;
+    padding:20px;
+}
+
+.queue-container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.queue-info-card{
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    margin:20px 0;
+}
+
+.queue-current-token{
+    background:linear-gradient(135deg, #ff9800, #f57c00);
+    color:#fff;
+    padding:30px;
+    text-align:center;
+    border-radius:10px 10px 0 0;
+}
+
+.queue-current-token p{
+    margin:5px 0;
+    font-size:14px;
+}
+
+.token-display{
+    font-size:48px;
+    font-weight:bold;
+    font-family:'Courier New', monospace;
+    margin:10px 0;
+}
+
+.queue-details{
+    padding:20px;
+}
+
+.queue-detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    border-bottom:1px solid #eee;
+    align-items:center;
+}
+
+.queue-detail-row:last-child{
+    border-bottom:none;
+}
+
+.queue-detail-label{
+    font-weight:bold;
+    color:#333;
+}
+
+.queue-detail-value{
+    color:#f57c00;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.queue-detail-value.time{
+    color:#4caf50;
+}
+
+.queue-status-badge{
+    background:#fff3cd;
+    border:2px solid #ffc107;
+    color:#856404;
+    padding:15px;
+    border-radius:8px;
+    margin:20px 0;
+    text-align:center;
+    font-weight:bold;
+}
+
+.user-info-badge{
+    background:#e3f2fd;
+    border:2px solid #2196f3;
+    padding:15px;
+    border-radius:8px;
+    margin:20px 0;
+    text-align:left;
+}
+
+.user-info-badge p{
+    margin:8px 0;
+}
+
+.user-info-badge strong{
+    color:#2196f3;
+}
+
+footer{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#fff;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    padding:10px 0;
+}
+footer span{
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h3>🇮🇳 AP Sachivalayam Services</h3>
+<div class="header-right">
+  <button id="langToggle" class="primary" onclick="toggleLanguage()">తెలుగు</button>
+</div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="hero">
+<h1 data-en="Sachivalayam Services" data-te="సచివాలయం సేవలు">Sachivalayam Services</h1>
+<p style="color:#f57c00" data-en="Easy access to village services" data-te="గ్రామం సేవలకు సులభ ప్రవేశం">Easy access to village services</p>
+<p data-en="All government services in one place" data-te="ఒక స్థానంలో అన్ని ప్రభుత్వ సేవలు">All government services in one place</p>
+
+<!-- Booking CTA -->
+<div class="booking-cta">
+<h3 data-en="📅 Book an Appointment" data-te="📅 నియామకం బుక్ చేయండి">📅 Book an Appointment</h3>
+<p data-en="Select a service and book your appointment with available time slots" data-te="ఒక సేవ ఎంచుకుని అందుబాటులో ఉన్న సమయ స్లాట్‌లతో మీ నియామకం బుక్ చేయండి">Select a service and book your appointment with available time slots</p>
+<button class="primary" onclick="showServices()" data-en="Start Booking →" data-te="బుకింగ్ ప్రారంభించండి →">Start Booking →</button>
+</div>
+
+</div>
+<div style="display:flex; justify-content:center; gap:10px; align-items:center;">
+<button class="primary" onclick="showServices()" data-en="Get Started →" data-te="ప్రారంభించండి →">Get Started →</button>
+<button type="button" id="homeVoiceBtn" class="voice-btn" onclick="startCommandListening('homeVoiceBtn','homeVoiceStatus')" title="Voice Command">🎙️</button>
+</div>
+<div id="homeVoiceStatus" class="voice-status" style="text-align:center;"></div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="services">
+<h2 data-en="Select a Service" data-te="సేవ ఎంచుకోండి">Select a Service</h2>
+
+<div class="grid">
+<div class="card" onclick="showDetails('income')">📄 <span data-en="Income Certificate" data-te="ఆదాయ సర్టిఫికేట్">Income Certificate</span></div>
+<div class="card" onclick="showDetails('caste')">🧾 <span data-en="Caste Certificate" data-te="జాతి సర్టిఫికేట్">Caste Certificate</span></div>
+<div class="card" onclick="showDetails('residence')">🏠 <span data-en="Residence Certificate" data-te="నివాస సర్టిఫికేట్">Residence Certificate</span></div>
+<div class="card" onclick="showDetails('ews')">📊 <span data-en="EWS Certificate" data-te="EWS సర్టిఫికేట్">EWS Certificate</span></div>
+<div class="card" onclick="showDetails('birth')">👶 <span data-en="Birth Certificate" data-te="జన్మ సర్టిఫికేట్">Birth Certificate</span></div>
+<div class="card" onclick="showDetails('death')">⚰ <span data-en="Death Certificate" data-te="మరణం సర్టిఫికేట్">Death Certificate</span></div>
+<div class="card" onclick="showDetails('pension')">👵 <span data-en="YSR Pensions" data-te="YSR పెన్షన్‌లు">YSR Pensions</span></div>
+<div class="card" onclick="showDetails('ration')">🛒 <span data-en="Ration Card" data-te="రేషన్ కార్డ్">Ration Card</span></div>
+<div class="card" onclick="showDetails('land')">📍 <span data-en="Land / Property" data-te="భూమి / ఆస్తి">Land / Property</span></div>
+<div class="card" onclick="showDetails('mgnrega')">👷 <span data-en="MGNREGA Job Card" data-te="MGNREGA ఉద్యోగ కార్డ్">MGNREGA Job Card</span></div>
+</div>
+
+<br>
+<button class="outline" onclick="goHome()" data-en="← Home" data-te="← హోమ్">← Home</button>
+</div>
+
+<!-- DETAILS -->
+<div id="details" class="details">
+<h2 id="serviceTitle"></h2>
+
+<p style="text-align:center; color:#f57c00; margin:15px 0; font-weight:bold;" data-en="📋 Required Documents" data-te="📋 అవసరమైన డాక్యుమెంట్‌లు">📋 Required Documents</p>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill">0%</div>
+</div>
+
+<!-- Document Checklist -->
+<ul id="serviceList"></ul>
+
+<!-- Done Button to show booking -->
+<button id="doneBtn" class="primary" onclick="showBooking()" style="display:none; margin:20px 0; width:100%; padding:15px; font-size:16;" data-en="✅ Proceed to Booking →" data-te="✅ బుకింగ్‌కు వెళ్లండి →">✅ Proceed to Booking →</button>
+
+<!-- Appointment Booking Section -->
+<div class="booking-section" id="bookingSection">
+<h3 style="color:#2196f3; margin-top:0;" data-en="📅 Book Your Appointment" data-te="📅 మీ నియామకం బుక్ చేయండి">📅 Book Your Appointment</h3>
+
+<div class="form-group">
+<label data-en="Your Name:" data-te="మీ పేరు:">Your Name:</label>
+<input type="text" id="userName" placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label data-en="Mobile Number:" data-te="మోబైల్ నంబర్:">Mobile Number:</label>
+<input type="text" id="userMobile" placeholder="Enter your mobile number" maxlength="10">
+</div>
+
+<div class="form-group">
+<label data-en="Select Date:" data-te="తేదీ ఎంచుకోండి:">Select Date:</label>
+<input type="date" id="appointmentDate" min="">
+</div>
+
+<h4 data-en="⏰ Available Time Slots:" data-te="⏰ అందుబాటులో ఉన్న సమయ స్లాట్‌లు:">⏰ Available Time Slots:</h4>
+<div class="time-slots" id="timeSlots"></div>
+
+<p style="color:#d32f2f; margin-top:10px; text-align:center;">
+<span data-en="🟢 Green = Available" data-te="🟢 ఆకుపచ్చ = అందుబాటులో ఉంది">🟢 Green = Available</span> | 
+<span data-en="🔴 Red = Unavailable" data-te="🔴 ఎరుపు = అందుబాటులో లేనిది">🔴 Red = Unavailable</span>
+</p>
+
+<button id="confirmAppointmentBtn" class="primary" onclick="confirmAppointment()" style="margin-top:20px; width:100%; padding:12px; font-size:16;" data-en="✅ Confirm & Get Token" data-te="✅ నిర్ధారించండి & టోకెన్ పొందండి">✅ Confirm & Get Token</button>
+</div>
+
+<!-- Token Section -->
+<div class="token-section" id="tokenSection">
+<h3 style="color:#ff9800; margin-top:0;" data-en="🎉 Appointment Confirmed!" data-te="🎉 నియామకం నిర్ధారించబడింది!">🎉 Appointment Confirmed!</h3>
+<p data-en="Your Unique Token Number:" data-te="మీ యూనిక్ టోకెన్ నంబర్:">Your Unique Token Number:</p>
+<div class="token-number" id="tokenNumber"></div>
+<div class="token-details" id="tokenDetails"></div>
+<div style="display:flex; gap:10px; margin-top:20px;">
+<button id="bookAnotherBtn" class="primary" onclick="backToServices()" style="flex:1;" data-en="📅 Book Another Service" data-te="📅 మరో సేవ బుక్ చేయండి">📅 Book Another Service</button>
+<button id="cancelCurrentBtn" class="outline" style="flex:1;" onclick="cancelAppointment(document.getElementById('tokenNumber').innerText)">${currentLanguage === 'en' ? 'Cancel Appointment' : 'నియామకాన్ని రద్దు చేయండి'}</button>
+</div>
+</div>
+
+<button class="outline" onclick="backToServices()" id="backBtn" data-en="← Back to Services" data-te="← సేవలకు తిరిగి వెళ్లండి">← Back to Services</button>
+</div>
+
+<!-- APPOINTMENTS VIEW -->
+<div id="appointmentsView" class="appointments-view">
+<h2 data-en="📅 My Appointments" data-te="📅 నా నియామకాలు">📅 My Appointments</h2>
+<div id="appointmentsList"></div>
+<button class="outline" onclick="goHome()" data-en="← Home" data-te="← హోమ్">← Home</button>
+</div>
+
+<!-- QUEUE STATUS VIEW -->
+<div class="queue-status-view" id="queueStatusView">
+<div class="queue-header">
+<h2 style="flex:1; margin:0;" data-en="🎫 Queue Status" data-te="🎫 క్యూ స్థితి">🎫 Queue Status</h2>
+</div>
+
+<div class="queue-container">
+<div class="user-info-badge">
+<p><strong data-en="👤 User:" data-te="👤 విനియోగదారు:">👤 User:</strong> <span id="queueUserName">--</span></p>
+<p><strong data-en="📱 Mobile:" data-te="📱 మోబైల్:">📱 Mobile:</strong> <span id="queueUserMobile">--</span></p>
+<p><strong data-en="📋 Service:" data-te="📋 సేవ:">📋 Service:</strong> <span id="queueUserService">--</span></p>
+</div>
+
+<div class="queue-info-card">
+<div class="queue-current-token">
+<p data-en="Your Token" data-te="మీ టోకెన్">Your Token</p>
+<div class="token-display" id="queueCurrentToken">--</div>
+</div>
+
+<div class="queue-details">
+<div class="queue-detail-row">
+<span class="queue-detail-label" data-en="🎫 Your Position:" data-te="🎫 మీ స్థానం:">🎫 Your Position:</span>
+<span class="queue-detail-value" id="queuePosition">--</span>
+</div>
+
+<div class="queue-detail-row">
+<span class="queue-detail-label" data-en="👥 People Ahead:" data-te="👥 ముందు ఉన్న జనాలు:">👥 People Ahead:</span>
+<span class="queue-detail-value" id="peopleAhead">--</span>
+</div>
+
+<div class="queue-detail-row">
+<span class="queue-detail-label" data-en="⏱️ Estimated Wait Time:" data-te="⏱️ అంచన వేసిన నిరీక్షణ సమయం:">⏱️ Estimated Wait Time:</span>
+<span class="queue-detail-value time" id="estimatedTime">--</span>
+</div>
+
+<div class="queue-detail-row">
+<span class="queue-detail-label" data-en="🔄 Last Updated:" data-te="🔄 చివరిగా నవీకరించిన:">🔄 Last Updated:</span>
+<span style="color:#666; font-size:14px;" id="lastUpdated">--</span>
+</div>
+</div>
+</div>
+
+<div class="queue-status-badge" data-en="⏳ Check your position and estimated wait time above" data-te="⏳ పై మీ స్థానం మరియు అంచన సమయాన్ని తనిఖీ చేయండి">⏳ Check your position and estimated wait time above</div>
+
+<div style="display:flex; gap:10px; margin-top:20px;">
+<button class="primary" onclick="cancelCurrentAppointment()" style="flex:1;" data-en="❌ Cancel Appointment" data-te="❌ నియామకాన్ని రద్దు చేయండి">❌ Cancel Appointment</button>
+<button class="outline" onclick="goHome()" style="flex:1;" data-en="← Back to Home" data-te="← హోమ్‌కు తిరిగి వెళ్లండి">← Back to Home</button>
+</div>
+</div>
+</div>
+
+<footer>
+<span onclick="goHome()" data-en="Home" data-te="హోమ్">Home</span>
+<span onclick="showServices()" data-en="Services" data-te="సేవలు">Services</span>
+<span onclick="showAppointments()" data-en="Appointments" data-te="నియామకాలు">Appointments</span>
+<span onclick="showQueueStatus()" data-en="Queue Status" data-te="క్యూ స్థితి">Queue Status</span>
+</footer>
+
+<script>
+let currentLanguage = 'en';
+let currentServiceKey = null;
+let checkedCount = 0;
+let selectedTimeSlot = null;
+let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+
+const servicesData = {
+income:{titleEn:"Income Certificate (AP)",titleTe:"ఆదాయ సర్టిఫికేట్ (AP)",en:["Aadhaar Card","Ration Card","Address Proof","Income Proof (Salary / VRO Report)","Passport Photo","Mobile Number","Caste Certificate (students)","Bonafide / School ID","Issued by Tahsildar","Validity: 1 Year"],te:["ఆధార్ కార్డ్","రేషన్ కార్డ్","చిరునామా రుజువు","ఆదాయ రుజువు (జీతం / VRO నివేదిక)","పాస్‌పోర్ట్ ఫోటో","మొబైల్ నంబర్","జాతి సర్టిఫికేట్ (విద్యార్థులు)","బోనాఫైడ్ / స్కూల్ ID","తహసీల్‌దారు ద్వారా జారీ","వ్యవధిత్వ: 1 సంవత్సరం"]},
+caste:{titleEn:"Caste Certificate (SC / ST / BC)",titleTe:"జాతి సర్టిఫికేట్ (SC / ST / BC)",en:["Aadhaar Card","Ration Card","Address Proof","Parent's Caste Certificate","School Study Certificate","Self Declaration","Passport Photo","Issued by Tahsildar"],te:["ఆధార్ కార్డ్","రేషన్ కార్డ్","చిరునామా రుజువు","తల్లిదండ్రుల జాతి సర్టిఫికేట్","పాఠశాల అధ్యయన సర్టిఫికేట్","స్వీయ ప్రకటన","పాస్‌పోర్ట్ ఫోటో","తహసీల్‌దారు ద్వారా జారీ"]},
+residence:{titleEn:"Residence / Nativity Certificate",titleTe:"నివాస / స్థానిక సర్టిఫికేట్",en:["Aadhaar Card","Ration Card","Address Proof","House Tax Receipt","Study Certificate (students)","Passport Photo","VRO Local Enquiry"],te:["ఆధార్ కార్డ్","రేషన్ కార్డ్","చిరునామా రుజువు","ఇంటి ట్యాక్స్ రసీదు","అధ్యయన సర్టిఫికేట్ (విద్యార్థులు)","పాస్‌పోర్ట్ ఫోటో","VRO స్థానిక విచారణ"]},
+ews:{titleEn:"EWS Certificate",titleTe:"EWS సర్టిఫికేట్",en:["Aadhaar Card","Ration Card","Income Certificate","Property Declaration","Address Proof","Passport Photo"],te:["ఆధార్ కార్డ్","రేషన్ కార్డ్","ఆదాయ సర్టిఫికేట్","ఆస్తి ప్రకటన","చిరునామా రుజువు","పాస్‌పోర్ట్ ఫోటో"]},
+birth:{titleEn:"Birth Certificate",titleTe:"జన్మ సర్టిఫికేట్",en:["Hospital Birth Record","Parents Aadhaar","Marriage Certificate (optional)","Affidavit for late registration"],te:["ఆసుపత్రి జన్మ రికార్డు","తల్లిదండ్రుల ఆధార్","వివాహ సర్టిఫికేట్ (ఐచ్ఛికం)","విలంబ నమోదు కోసం శపథ"]},
+death:{titleEn:"Death Certificate",titleTe:"మరణం సర్టిఫికేట్",en:["Hospital Death Slip","Cremation / Burial Receipt","Aadhaar of Deceased","Aadhaar of Informant","Proof of Relationship"],te:["ఆసుపత్రి మరణ పర్చా","దహన / ఖననం రసీదు","ఆధార్ (వయస్సైన వ్యక్తి)","ఆధార్ (సమాచారదాత)","సంబంధం రుజువు"]},
+pension:{titleEn:"YSR Pension Schemes",titleTe:"YSR పెన్షన్ పథకాలు",en:["Aadhaar Card","Ration Card","Address Proof","Age Proof","Bank Account Details","Passport Photo","Mobile Number","Extra: Death Certificate (Widow)","Extra: Medical Certificate (Disabled)"],te:["ఆధార్ కార్డ్","రేషన్ కార్డ్","చిరునామా రుజువు","వయస్సు రుజువు","బ్యాంక్ ఖాతా వివరాలు","పాస్‌పోర్ట్ ఫోటో","మొబైల్ నంబర్","అదనం: మరణ సర్టిఫికేట్ (విధవ)","అదనం: వైద్య సర్టిఫికేట్ (వికలాంగ)"]},
+ration:{titleEn:"Ration Card Services",titleTe:"రేషన్ కార్డ్ సేవలు",en:["Aadhaar (All Family Members)","Address Proof","Existing Ration Card","Income Proof","Marriage Certificate","Birth Certificate","Deletion Certificate"],te:["ఆధార్ (అన్ని కుటుంబ సభ్యులు)","చిరునామా రుజువు","ప్రస్తుత రేషన్ కార్డ్","ఆదాయ రుజువు","వివాహ సర్టిఫికేట్","జన్మ సర్టిఫికేట్","తొలగింపు సర్టిఫికేట్"]},
+land:{titleEn:"Land / Property Services",titleTe:"భూమి / ఆస్తి సేవలు",en:["Aadhaar Card","Registered Sale / Gift Deed","Previous Pattadar Passbook","Encumbrance Certificate","Tax Receipt","Photographs"],te:["ఆధార్ కార్డ్","నమోదు చేసిన విక్రయ / గిఫ్ట్ డీడ్","మునుపటి పట్టదారి పాస్‌బుక్","అభిభవం సర్టిఫికేట్","ట్యాక్స్ రసీదు","ఫోటోగ్రాఫ్‌లు"]},
+mgnrega:{titleEn:"MGNREGA Job Card",titleTe:"MGNREGA ఉద్యోగ కార్డ్",en:["Aadhaar Card","Ration Card","Address Proof","Age Proof (18+)","Bank Account Details","Passport Photo"],te:["ఆధార్ కార్డ్","రేషన్ కార్డ్","చిరునామా రుజువు","వయస్సు రుజువు (18+)","బ్యాంక్ ఖాతా వివరాలు","పాస్‌పోర్ట్ ఫోటో"]}
+};
+
+const homeDiv = document.getElementById("home");
+const servicesDiv = document.getElementById("services");
+const detailsDiv = document.getElementById("details");
+const bookingSection = document.getElementById("bookingSection");
+const tokenSection = document.getElementById("tokenSection");
+const appointmentsView = document.getElementById("appointmentsView");
+const titleEl = document.getElementById("serviceTitle");
+const listEl = document.getElementById("serviceList");
+const progressBar = document.querySelector(".progress-bar");
+const progressFill = document.getElementById("progressFill");
+const doneBtn = document.getElementById("doneBtn");
+const langToggle = document.getElementById("langToggle");
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === 'en' ? 'te' : 'en';
+  langToggle.innerText = currentLanguage === 'en' ? 'తెలుగు' : 'English';
+  localStorage.setItem('selectedLanguage', currentLanguage);
+  updatePageLanguage();
+}
+
+function updatePageLanguage() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.innerText = currentLanguage === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-te');
+  });
+  if (detailsDiv.style.display !== 'none' && currentServiceKey) {
+    const data = servicesData[currentServiceKey];
+    titleEl.innerText = currentLanguage === 'en' ? data.titleEn : data.titleTe;
+    const list = currentLanguage === 'en' ? data.en : data.te;
+    listEl.innerHTML = list.map((item, i) => `<li><input type="checkbox" id="doc${i}" onchange="updateProgress()" style="margin-right:8px;">✔ ${item}</li>`).join("");
+  }
+}
+
+function showServices(){
+homeDiv.style.display="none";
+servicesDiv.style.display="block";
+detailsDiv.style.display="none";
+appointmentsView.style.display="none";
+document.getElementById("queueStatusView").style.display="none";
+}
+
+function goHome(){
+homeDiv.style.display="block";
+servicesDiv.style.display="none";
+detailsDiv.style.display="none";
+appointmentsView.style.display="none";
+document.getElementById("queueStatusView").style.display="none";
+}
+
+function showDetails(key){
+currentServiceKey = key;
+checkedCount = 0;
+selectedTimeSlot = null;
+servicesDiv.style.display="none";
+detailsDiv.style.display="block";
+appointmentsView.style.display="none";
+document.getElementById("queueStatusView").style.display="none";
+bookingSection.style.display="none";
+tokenSection.style.display="none";
+progressBar.style.display="none";
+doneBtn.style.display="none";
+
+const data = servicesData[key];
+titleEl.innerText = currentLanguage === 'en' ? data.titleEn : data.titleTe;
+const list = currentLanguage === 'en' ? data.en : data.te;
+listEl.innerHTML = list.map((item, i) => `<li><input type="checkbox" id="doc${i}" onchange="updateProgress()" style="margin-right:8px;">✔ ${item}</li>`).join("");
+}
+
+function updateProgress(){
+const checkboxes = document.querySelectorAll("#serviceList input[type='checkbox']");
+checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+const totalCount = checkboxes.length;
+const percentage = Math.round((checkedCount / totalCount) * 100);
+
+progressBar.style.display = "block";
+progressFill.style.width = percentage + "%";
+progressFill.innerText = percentage + "%";
+
+if(checkedCount === totalCount && totalCount > 0){
+  doneBtn.style.display="block";
+}else{
+  doneBtn.style.display="none";
+}
+}
+
+function showBooking(){
+progressBar.style.display="none";
+doneBtn.style.display="none";
+bookingSection.style.display="block";
+tokenSection.style.display="none";
+initAppointmentForm();
+}
+
+function initAppointmentForm(){
+const today = new Date();
+const minDate = today.toISOString().split('T')[0];
+document.getElementById("appointmentDate").setAttribute("min", minDate);
+document.getElementById("appointmentDate").value = minDate;
+generateTimeSlots();
+document.getElementById("appointmentDate").addEventListener('change', generateTimeSlots);
+}
+
+function generateTimeSlots(){
+const selectedDate = document.getElementById("appointmentDate").value;
+if(!selectedDate) return;
+
+const date = new Date(selectedDate + 'T00:00:00');
+const dayOfWeek = date.getDay();
+
+const timeSlots = [
+  "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM",
+  "11:00 AM", "11:30 AM", "01:00 PM", "01:30 PM",
+  "02:00 PM", "02:30 PM", "03:00 PM", "03:30 PM"
+];
+
+// Sundays closed, otherwise specific times busy
+const unavailableSlots = (dayOfWeek === 0) ? timeSlots : ["01:00 PM", "02:00 PM"];
+
+const slotsHTML = timeSlots.map((time, index) => {
+  const isUnavailable = unavailableSlots.includes(time);
+  return `
+    <div class="time-slot ${isUnavailable ? 'unavailable' : 'available'}" 
+    onclick="${!isUnavailable ? `selectTimeSlot(this, '${time}')` : ''}" 
+    id="slot${index}"
+    style="cursor:${isUnavailable ? 'not-allowed' : 'pointer'}">
+    ${time}
+    </div>`;
+}).join("");
+
+document.getElementById("timeSlots").innerHTML = slotsHTML;
+selectedTimeSlot = null;
+}
+
+function selectTimeSlot(element, time){
+const slots = document.querySelectorAll(".time-slot");
+slots.forEach(slot => slot.classList.remove("selected"));
+element.classList.add("selected");
+selectedTimeSlot = time;
+// Visual feedback
+element.style.transform = "scale(1.1)";
+setTimeout(() => {
+  element.style.transform = "scale(1)";
+}, 200);
+}
+
+function confirmAppointment(){
+const name = document.getElementById("userName").value.trim();
+const mobile = document.getElementById("userMobile").value.trim();
+const date = document.getElementById("appointmentDate").value;
+
+if(!name){
+  alert(currentLanguage === 'en' ? "⚠️ Please enter your name" : "⚠️ దయచేసి మీ పేరు నమోదు చేయండి");
+  document.getElementById("userName").focus();
+  return;
+}
+if(!mobile || mobile.length !== 10 || isNaN(mobile)){
+  alert(currentLanguage === 'en' ? "⚠️ Please enter a valid 10-digit mobile number" : "⚠️ దయచేసి చెల్లుబాటు చేయు 10-సంఖ్య మోబైల్ నంబర్ నమోదు చేయండి");
+  document.getElementById("userMobile").focus();
+  return;
+}
+if(!date){
+  alert(currentLanguage === 'en' ? "⚠️ Please select a date" : "⚠️ దయచేసి తేదీ ఎంచుకోండి");
+  return;
+}
+if(!selectedTimeSlot){
+  alert(currentLanguage === 'en' ? "⚠️ Please select a time slot" : "⚠️ దయచేసి సమయ స్లాట్ ఎంచుకోండి");
+  return;
+}
+
+const token = generateToken(date, name);
+displayToken(token, name, mobile, date, selectedTimeSlot);
+}
+
+function generateToken(date, name){
+const timestamp = new Date().getTime();
+const randomStr = Math.random().toString(36).substring(2, 8).toUpperCase();
+const initials = name.split(' ').map(w => w[0]).join('').toUpperCase();
+const token = `${initials}-${randomStr}-${timestamp.toString().slice(-4)}`;
+return token;
+}
+
+function displayToken(token, name, mobile, date, time){
+bookingSection.style.display="none";
+tokenSection.style.display="block";
+document.getElementById("tokenNumber").innerText = token;
+
+const dateObj = new Date(date);
+const formattedDate = dateObj.toLocaleDateString('en-IN', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+const bookedAtTime = new Date().toLocaleString('en-IN');
+const serviceName = currentLanguage === 'en' ? 
+  servicesData[currentServiceKey].titleEn : 
+  servicesData[currentServiceKey].titleTe;
+
+const details = `
+<p><strong>${currentLanguage === 'en' ? 'Service:' : 'సేవ:'}</strong> ${serviceName}</p>
+<p><strong>${currentLanguage === 'en' ? 'Name:' : 'పేరు:'}</strong> ${name}</p>
+<p><strong>${currentLanguage === 'en' ? 'Mobile:' : 'మోబైల్:'}</strong> ${mobile}</p>
+<p><strong>${currentLanguage === 'en' ? 'Date:' : 'తేదీ:'}</strong> ${formattedDate}</p>
+<p><strong>${currentLanguage === 'en' ? 'Time Slot:' : 'సమయ స్లాట్:'}</strong> ${time}</p>
+<p><strong>${currentLanguage === 'en' ? 'Generated At:' : 'ఇది రూపొందించిన సమయం:'}</strong> ${bookedAtTime}</p>
+`;
+document.getElementById("tokenDetails").innerHTML = details;
+
+const appointmentData = {
+  token: token,
+  service: serviceName,
+  name: name,
+  mobile: mobile,
+  date: formattedDate,
+  time: time,
+  bookedAt: bookedAtTime
+};
+appointments.push(appointmentData);
+localStorage.setItem('appointments', JSON.stringify(appointments));
+
+// Store for queue status display
+localStorage.setItem('lastBookedMobile', mobile);
+localStorage.setItem('lastBookedName', name);
+localStorage.setItem('lastBookedService', serviceName);
+localStorage.setItem('lastBookedToken', token);
+}
+
+function cancelAppointment(token){
+    if(!token) return;
+    const confirmMsg = currentLanguage === 'en' ? 'Are you sure you want to cancel this appointment?' : 'మీరు ఈ నియామకాన్ని రద్దు చేయాలనుకుంటున్నారా?';
+    if(!confirm(confirmMsg)) return;
+
+    const beforeCount = appointments.length;
+    appointments = appointments.filter(a => a.token !== token);
+    localStorage.setItem('appointments', JSON.stringify(appointments));
+
+    // If lastBookedToken matches, clear stored last booking
+    const lastToken = localStorage.getItem('lastBookedToken');
+    if(lastToken === token){
+        localStorage.removeItem('lastBookedToken');
+        localStorage.removeItem('lastBookedMobile');
+        localStorage.removeItem('lastBookedName');
+        localStorage.removeItem('lastBookedService');
+    }
+
+    // Update UI
+    announceResult(currentLanguage === 'en' ? 'Appointment cancelled' : 'నియామకం రద్దు చేయబడింది');
+
+    // If on appointments view, refresh
+    const apView = document.getElementById('appointmentsView');
+    if(apView && apView.style.display !== 'none'){
+        showAppointments();
+    }
+
+    // If token section shows this token, hide it
+    const tokenEl = document.getElementById('tokenNumber');
+    if(tokenEl && tokenEl.innerText === token){
+        document.getElementById('tokenSection').style.display = 'none';
+        backToServices();
+    }
+
+    // If no appointments left, update appointments list if visible
+    if(appointments.length === 0){
+        const listEl = document.getElementById('appointmentsList');
+        if(listEl) listEl.innerHTML = `<div class="no-appointments">${currentLanguage === 'en' ? '📭 No appointments booked yet' : '📭 ఇంకా ఎటువంటి నియామకాలు బుక్ చేయబడలేదు'}</div>`;
+    }
+}
+
+function showAppointments(){
+homeDiv.style.display="none";
+servicesDiv.style.display="none";
+detailsDiv.style.display="none";
+appointmentsView.style.display="block";
+document.getElementById("queueStatusView").style.display="none";
+
+const appointmentsList = document.getElementById("appointmentsList");
+if(appointments.length === 0){
+  appointmentsList.innerHTML = `<div class="no-appointments">${currentLanguage === 'en' ? '📭 No appointments booked yet' : '📭 ఇంకా ఎటువంటి నియామకాలు బుక్ చేయబడలేదు'}</div>`;
+}else{
+    appointmentsList.innerHTML = [...appointments].reverse().map(apt => `
+    <div class="appointment-card">
+    <h4>🎯 ${apt.service}</h4>
+    <p><strong>${currentLanguage === 'en' ? 'Token:' : 'టోకెన్:'}</strong> <span style="font-weight:bold; color:#ff9800; font-family:'Courier New';">${apt.token}</span></p>
+    <p><strong>${currentLanguage === 'en' ? 'Name:' : 'పేరు:'}</strong> ${apt.name}</p>
+    <p><strong>${currentLanguage === 'en' ? 'Mobile:' : 'మోబైల్:'}</strong> ${apt.mobile}</p>
+    <p><strong>${currentLanguage === 'en' ? 'Date:' : 'తేదీ:'}</strong> ${apt.date}</p>
+    <p><strong>${currentLanguage === 'en' ? 'Time Slot:' : 'సమయ స్లాట్:'}</strong> ${apt.time}</p>
+    <p><strong>${currentLanguage === 'en' ? 'Booked On:' : 'ఇందులో బుక్ చేయబడింది:'}</strong> ${apt.bookedAt}</p>
+    <div style="margin-top:12px; text-align:right;"><button class="outline" onclick="cancelAppointment('${apt.token}')">${currentLanguage === 'en' ? 'Cancel Appointment' : 'నియామకాన్ని రద్దు చేయండి'}</button></div>
+    </div>
+    `).join("");
+}
+}
+
+function showQueueStatus(){
+homeDiv.style.display="none";
+servicesDiv.style.display="none";
+detailsDiv.style.display="none";
+appointmentsView.style.display="none";
+document.getElementById("queueStatusView").style.display="block";
+
+const userMobileStored = localStorage.getItem('lastBookedMobile');
+const lastBookedService = localStorage.getItem('lastBookedService');
+const userNameStored = localStorage.getItem('lastBookedName');
+const lastBookedToken = localStorage.getItem('lastBookedToken');
+
+document.getElementById("queueUserName").innerText = userNameStored || '--';
+document.getElementById("queueUserMobile").innerText = userMobileStored || '--';
+document.getElementById("queueUserService").innerText = lastBookedService || '--';
+document.getElementById("queueCurrentToken").innerText = lastBookedToken || '--';
+
+const cancelBtn = document.querySelector('#queueStatusView .primary');
+if(cancelBtn){
+    cancelBtn.style.display = lastBookedToken ? 'block' : 'none';
+}
+
+if(appointments.length > 0 && userMobileStored){
+  const queuePosition = Math.floor(Math.random() * 15) + 1;
+  const peopleAhead = queuePosition - 1;
+  const estimatedMinutes = peopleAhead * 5;
+
+  document.getElementById("queuePosition").innerText = "#" + queuePosition;
+  document.getElementById("peopleAhead").innerText = peopleAhead + (peopleAhead === 1 ? (currentLanguage === 'en' ? " person" : " మనిషి") : (currentLanguage === 'en' ? " people" : " జనాలు"));
+  document.getElementById("estimatedTime").innerText = estimatedMinutes + (currentLanguage === 'en' ? " mins" : " నిమిషాలు");
+  document.getElementById("lastUpdated").innerText = new Date().toLocaleString('en-IN');
+}else{
+  document.getElementById("queuePosition").innerText = "--";
+  document.getElementById("peopleAhead").innerText = "--";
+  document.getElementById("estimatedTime").innerText = "--";
+  document.getElementById("lastUpdated").innerText = new Date().toLocaleString('en-IN');
+}
+}
+
+function backToServices(){
+showServices();
+}
+
+function cancelCurrentAppointment(){
+    const lastBookedToken = localStorage.getItem('lastBookedToken');
+    if(lastBookedToken){
+        cancelAppointment(lastBookedToken);
+        // After canceling, refresh the queue status view
+        showQueueStatus();
+    }else{
+        alert(currentLanguage === 'en' ? 'No appointment to cancel' : 'రద్దు చేయడానికి నియామకం లేదు');
+    }
+}
+
+// Initialize language from localStorage
+// Speech Recognition variables
+let recognition = null;
+let isListening = false;
+
+function startVoiceInput(fieldId, btnId, statusId){
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const inputEl = document.getElementById(fieldId);
+    const btnEl = document.getElementById(btnId);
+    const statusEl = (typeof statusId !== 'undefined' && statusId) ? document.getElementById(statusId) : document.getElementById(fieldId === 'userName' ? 'voiceNameStatus' : 'voiceMobileStatus');
+
+    if(!SpeechRecognition){
+        alert(currentLanguage === 'en' ? '⚠️ Speech recognition not supported in this browser' : '⚠️ ఈ బ్రౌజర్‌లో స్పీచ్ రికగ్నిషన్ అందుబాటులో లేదు');
+        return;
+    }
+
+    // If already listening, stop
+    if(isListening){
+        if(recognition){ recognition.stop(); }
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = currentLanguage === 'en' ? 'en-US' : 'te-IN';
+
+    recognition.onstart = function(){
+        isListening = true;
+        if(btnEl) btnEl.classList.add('listening');
+        if(statusEl) statusEl.innerText = currentLanguage === 'en' ? '🎤 Listening...' : '🎤 వినిపిస్తోంది...';
+    };
+
+    recognition.onresult = function(event){
+        let transcript = '';
+        for(let i=0;i<event.results.length;i++){
+            transcript += event.results[i][0].transcript;
+        }
+        inputEl.value = transcript.trim();
+    };
+
+    recognition.onerror = function(event){
+        console.error('Speech recognition error', event.error);
+        if(statusEl) statusEl.innerText = currentLanguage === 'en' ? '⚠️ Recognition error' : '⚠️ గుర్తింపు లోపం';
+    };
+
+    recognition.onend = function(){
+        isListening = false;
+        if(btnEl) btnEl.classList.remove('listening');
+        if(statusEl) statusEl.innerText = currentLanguage === 'en' ? '✅ Voice input complete' : '✅ వాయిస్ ఇన్పుట్ పూర్తి';
+    };
+   rec.start()
+}
+</script>
+</body>
+</html>
